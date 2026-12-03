@@ -12,6 +12,7 @@ import { MobileNav } from './MobileNav';
 import { HeaderPlayer, MobilePlayerBar } from './MusicPlayer';
 import { featureFlags } from '../../lib/featureFlags';
 import { categoryPath, type Gender } from '../../utils/gender';
+import { Price } from '../product/Price';
 
 
 
@@ -444,9 +445,7 @@ export function Navbar() {
                                                     <p className="text-white text-xs uppercase tracking-[0.15em] truncate">
                                                         {product.name}
                                                     </p>
-                                                    <p className="text-white/80 text-xs mt-1">
-                                                        R{product.price}
-                                                    </p>
+                                                    <Price price={product.price} originalPrice={product.original_price} className="text-white/80 text-xs mt-1" />
                                                 </div>
 
                                             </Link>
@@ -654,7 +653,7 @@ export function Navbar() {
 
                                                         <div className="flex-1 min-w-0">
                                                             <p className="text-sm truncate">{product.name}</p>
-                                                            <p className="text-xs text-black/50">R{product.price}</p>
+                                                            <Price price={product.price} originalPrice={product.original_price} className="text-xs text-black/50" />
                                                         </div>
                                                     </Link>
                                                 ))}

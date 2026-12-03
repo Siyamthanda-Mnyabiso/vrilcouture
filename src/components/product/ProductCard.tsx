@@ -6,6 +6,7 @@ import { ImageOff } from 'lucide-react';
 import type { Product } from '../../features/products/product.types';
 import { QuickAddModal } from './QuickAddModal';
 import { featureFlags } from '../../lib/featureFlags';
+import { Price } from './Price';
 
 interface ProductCardProps {
     product: Product;
@@ -65,9 +66,7 @@ export function ProductCard({ product }: ProductCardProps) {
                         {product.name}
                     </h3>
 
-                    <p className="mt-1 text-sm font-bold">
-                        R{product.price}
-                    </p>
+                    <Price price={product.price} originalPrice={product.original_price} className="mt-1 text-sm font-bold" />
                 </div>
             </Link>
 

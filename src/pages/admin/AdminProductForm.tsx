@@ -194,7 +194,7 @@ export const AdminProductForm = () => {
                 name,
                 description: description || undefined,
                 price: parseFloat(price),
-                original_price: originalPrice ? parseFloat(originalPrice) : undefined,
+                original_price: originalPrice ? parseFloat(originalPrice) : null,
                 sku: sku || undefined,
                 brand: brand || undefined,
                 stock: parseInt(stock, 10) || 0,

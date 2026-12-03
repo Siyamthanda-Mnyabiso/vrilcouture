@@ -7,6 +7,7 @@ import { Modal } from '../ui/Modal';
 import { useCart } from '../../hooks/useCart';
 import { useProductVariants } from '../../hooks/useProductVariants';
 import type { Product } from '../../features/products/product.types';
+import { Price } from './Price';
 
 interface QuickAddModalProps {
     product: Product;
@@ -158,9 +159,7 @@ export function QuickAddModal({ product, isOpen, onClose }: QuickAddModalProps) 
                         <h3 className="font-serif text-2xl leading-snug text-black">
                             {product.name}
                         </h3>
-                        <p className="font-serif text-lg text-black/70 mt-1">
-                            R{product.price.toFixed(2)}
-                        </p>
+                        <Price price={product.price} originalPrice={product.original_price} className="font-serif text-lg text-black/70 mt-1" />
                     </div>
 
                     {variantsLoading ? (

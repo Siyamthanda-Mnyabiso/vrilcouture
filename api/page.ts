@@ -70,6 +70,12 @@ const escapeHtml = (value: string) =>
 
 const price = (value: number) => `R${Number(value).toFixed(2)}`;
 
+// Original price struck through first, then the sale price, as in the shop.
+const priceTag = (p: Product) =>
+    p.original_price && p.original_price > p.price
+        ? `<s>${price(p.original_price)}</s> ${price(p.price)}`
+        : price(p.price);
+
 const image = (url: string, alt: string) =>
     `<img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" width="300" loading="lazy">`;
 
@@ -79,7 +85,7 @@ const productList = (products: Product[]) => {
         (p) =>
             `<li><a href="/product/${escapeHtml(p.id)}">${
                 p.image_url ? image(p.image_url, p.name) : ''
-            }${escapeHtml(p.name)}</a> ${price(p.price)}</li>`
+            }${escapeHtml(p.name)}</a> ${priceTag(p)}</li>`
     );
     return `<ul>${items.join('')}</ul>`;
 };
@@ -113,9 +119,7 @@ async function productPage(id: string): Promise<Page> {
         '<nav><a href="/">Home</a> / <a href="/shop">Shop</a></nav>',
         `<p>${escapeHtml(brand)}</p>`,
         `<h1>${escapeHtml(product.name)}</h1>`,
-        `<p>${price(product.price)}${
-            product.original_price ? ` <s>${price(product.original_price)}</s>` : ''
-        }</p>`,
+        `<p>${priceTag(product)}</p>`,
         `<p>${inStock ? 'In Stock' : 'Out Of Stock'}</p>`,
         product.description
             ? `<p style="white-space: pre-line">${escapeHtml(product.description)}</p>`
