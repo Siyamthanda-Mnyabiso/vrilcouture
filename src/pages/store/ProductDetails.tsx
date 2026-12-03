@@ -5,7 +5,10 @@ import { ChevronUp, ChevronDown, Minus, Plus, Play, Truck, RotateCcw } from 'luc
 import { useProducts } from '../../hooks/useProducts';
 import { useCart } from '../../hooks/useCart';
 import { useProductVariants } from '../../hooks/useProductVariants';
+import { usePageMeta } from '../../hooks/usePageMeta';
+import { productMeta } from '../../utils/seo';
 import { featureFlags } from '../../lib/featureFlags';
+import { Price } from '../../components/product/Price';
 
 export const ProductDetails = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -20,6 +23,8 @@ export const ProductDetails = () => {
     const [activeMediaIndex, setActiveMediaIndex] = useState(0);
     const [descriptionOpen, setDescriptionOpen] = useState(true);
     const [deliveryOpen, setDeliveryOpen] = useState(true);
+
+    usePageMeta(product && product.id === slug ? productMeta(product) : null);
 
     useEffect(() => {
         if (slug) fetchProductById(slug);
@@ -217,16 +222,7 @@ export const ProductDetails = () => {
                             <h1 className="font-display text-3xl md:text-4xl uppercase tracking-tight leading-[0.95] text-black mb-3">
                                 {product.name}
                             </h1>
-                            <div className="flex items-center gap-3">
-                                <span className="text-xl font-semibold text-black">
-                                    R{product.price.toFixed(2)}
-                                </span>
-                                {product.original_price && (
-                                    <span className="text-base text-black/30 line-through">
-                                        R{product.original_price.toFixed(2)}
-                                    </span>
-                                )}
-                            </div>
+                            <Price price={product.price} originalPrice={product.original_price} className="text-xl font-semibold text-black" />
                         </div>
 
                         {/* DESCRIPTION ACCORDION */}
@@ -432,7 +428,7 @@ export const ProductDetails = () => {
                                     <h4 className="mt-3 text-sm font-medium uppercase tracking-wide text-black">
                                         {related.name}
                                     </h4>
-                                    <p className="text-sm text-black/50 mt-0.5">R{related.price.toFixed(2)}</p>
+                                    <Price price={related.price} originalPrice={related.original_price} className="text-sm text-black/50 mt-0.5" />
                                 </Link>
                             ))}
                         </div>

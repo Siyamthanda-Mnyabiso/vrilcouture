@@ -31,7 +31,7 @@ export interface CreateProductInput {
     name: string;
     description?: string;
     price: number;
-    original_price?: number;
+    original_price?: number | null;
     image_url?: string;
     category_id?: string;
     brand?: string;
