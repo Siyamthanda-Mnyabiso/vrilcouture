@@ -27,6 +27,24 @@ export function renderAdminOrderAlertEmail(data: OrderEmailData): RenderedEmail 
                 </tr>`
         : '';
 
+    // Typed by the customer, so escape it before it goes into the HTML.
+    const escape = (value: string) =>
+        value.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+    const d = data.shipping_address;
+    const deliveryLines = d
+        ? [
+              `${d.firstName ?? ''} ${d.lastName ?? ''}`,
+              d.phone,
+              d.address,
+              `${d.city ?? ''} ${d.postalCode ?? ''}`,
+              d.country,
+          ]
+              .map((line) => (line ?? '').trim())
+              .filter(Boolean)
+              .map(escape)
+              .join('<br>')
+        : 'Not recorded';
+
     const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -83,6 +101,16 @@ export function renderAdminOrderAlertEmail(data: OrderEmailData): RenderedEmail 
                   <td style="padding:14px 18px; font-size:16px; color:#111111; text-align:right; font-weight:bold;">R${data.order_total}</td>
                 </tr>
               </table>
+            </td>
+          </tr>
+
+          <!-- Delivery -->
+          <tr>
+            <td style="padding:20px 32px 0 32px;">
+              <p style="margin:0 0 10px 0; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:#999999;">
+                Deliver to
+              </p>
+              <p style="margin:0; font-size:14px; color:#111111; line-height:1.6;">${deliveryLines}</p>
             </td>
           </tr>
 

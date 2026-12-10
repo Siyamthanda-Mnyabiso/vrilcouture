@@ -114,6 +114,25 @@ Deno.serve(async (req) => {
             });
         }
 
+        // The order cannot be delivered without these, so refuse it before
+        // anything is created or charged.
+        const clean = (value: unknown) => (typeof value === 'string' ? value.trim().slice(0, 200) : '');
+        const delivery = {
+            firstName: clean(shippingAddress?.firstName),
+            lastName: clean(shippingAddress?.lastName),
+            phone: clean(shippingAddress?.phone),
+            address: clean(shippingAddress?.address),
+            city: clean(shippingAddress?.city),
+            postalCode: clean(shippingAddress?.postalCode),
+            country: clean(shippingAddress?.country),
+        };
+        if (!delivery.firstName || !delivery.lastName || !delivery.phone || !delivery.address || !delivery.city) {
+            return new Response(JSON.stringify({ error: 'Please fill in your name, phone number, street address and city' }), {
+                status: 400,
+                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            });
+        }
+
         // Cart items come in two shapes:
         //   - real variant items: variantId points to a row in product_variants
         //   - variant-less product items: variantId === productId, so they
@@ -216,7 +235,7 @@ Deno.serve(async (req) => {
         // webhook confirms payment, never based on anything the client says.
         const { data: order, error: orderError } = await supabaseAdmin
             .from('orders')
-            .insert({ user_id: userId, status: 'pending', total })
+            .insert({ user_id: userId, status: 'pending', total, shipping_address: delivery })
             .select()
             .single();
         if (orderError) throw orderError;

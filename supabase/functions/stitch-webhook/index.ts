@@ -268,7 +268,8 @@ serve(async (req) => {
             orderTotal: data.total,
             transactionId: paymentId,
             items: emailItems,
-            emailType: 'admin'
+            emailType: 'admin',
+            shippingAddress: data.shipping_address
           })
 
           if (adminEmailResponse.ok) {
