@@ -48,11 +48,12 @@ export const AdminOrders = () => {
                         <th className="p-3 text-gray-500 font-medium">Date</th>
                         <th className="p-3 text-gray-500 font-medium">Status</th>
                         <th className="p-3 text-gray-500 font-medium">Total</th>
+                        <th className="p-3 text-gray-500 font-medium">Deliver to</th>
                     </tr>
                     </thead>
                     <tbody>
                     {orders.map((order) => (
-                        <tr key={order.id} className="border-t border-gray-200">
+                        <tr key={order.id} className="border-t border-gray-200 align-top">
                             <td className="p-3 font-mono text-xs text-gray-500">
                                 {order.id.slice(0, 8)}
                             </td>
@@ -63,11 +64,28 @@ export const AdminOrders = () => {
                                 </Badge>
                             </td>
                             <td className="p-3 text-black">{formatCurrency(order.total)}</td>
+                            <td className="p-3 text-black">
+                                {order.shipping_address ? (
+                                    <address className="not-italic leading-relaxed">
+                                        {order.shipping_address.firstName} {order.shipping_address.lastName}
+                                        <br />
+                                        {order.shipping_address.phone}
+                                        <br />
+                                        {order.shipping_address.address}
+                                        <br />
+                                        {order.shipping_address.city} {order.shipping_address.postalCode}
+                                        <br />
+                                        {order.shipping_address.country}
+                                    </address>
+                                ) : (
+                                    <span className="text-gray-400">Not recorded</span>
+                                )}
+                            </td>
                         </tr>
                     ))}
                     {orders.length === 0 && (
                         <tr>
-                            <td colSpan={4} className="p-6 text-center text-gray-400">
+                            <td colSpan={5} className="p-6 text-center text-gray-400">
                                 No orders yet.
                             </td>
                         </tr>

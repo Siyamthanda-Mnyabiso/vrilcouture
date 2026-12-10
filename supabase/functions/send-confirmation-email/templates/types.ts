@@ -6,7 +6,18 @@ export interface EmailItem {
     price: string;
 }
 
+export interface DeliveryAddress {
+    firstName?: string;
+    lastName?: string;
+    phone?: string;
+    address?: string;
+    city?: string;
+    postalCode?: string;
+    country?: string;
+}
+
 export interface OrderEmailData {
+    shipping_address?: DeliveryAddress | null;
     customer_name: string;
     order_id: string;
     order_total: string;

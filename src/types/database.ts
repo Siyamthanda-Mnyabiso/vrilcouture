@@ -97,6 +97,7 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          shipping_address: Json | null
           status: string
           total: number
           updated_at: string
@@ -105,6 +106,7 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
+          shipping_address?: Json | null
           status?: string
           total: number
           updated_at?: string
@@ -113,6 +115,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
+          shipping_address?: Json | null
           status?: string
           total?: number
           updated_at?: string

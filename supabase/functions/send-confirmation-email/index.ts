@@ -22,6 +22,15 @@ interface EmailRequest {
     price: number
   }>
   transactionId?: string
+  shippingAddress?: {
+    firstName?: string
+    lastName?: string
+    phone?: string
+    address?: string
+    city?: string
+    postalCode?: string
+    country?: string
+  } | null
   // 'customer' (default) renders customerOrderConfirmation.ts; 'admin'
   // renders adminOrderAlert.ts, a separate store-facing "new order" email.
   emailType?: 'customer' | 'admin'
@@ -144,6 +153,7 @@ serve(async (req) => {
       order_total: Number(body.orderTotal).toFixed(2),
       transaction_id: (body.transactionId || '').trim(),
       items: formattedItems,
+      shipping_address: body.shippingAddress,
       order_date: new Date().toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'long',

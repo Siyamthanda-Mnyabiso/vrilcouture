@@ -7,7 +7,19 @@ export interface OrderItem {
     price: number;
 }
 
+export interface DeliveryAddress {
+    firstName: string;
+    lastName: string;
+    phone: string;
+    address: string;
+    city: string;
+    postalCode: string;
+    country: string;
+}
+
 export interface Order {
+    // Orders placed before this was recorded have none.
+    shipping_address: DeliveryAddress | null;
     id: string;
     user_id: string;
     status: 'pending' | 'paid' | 'failed' | 'fulfilled' | 'cancelled';
