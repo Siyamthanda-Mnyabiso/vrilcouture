@@ -7,6 +7,7 @@ import { Modal } from '../ui/Modal';
 import { useCart } from '../../hooks/useCart';
 import { useProductVariants } from '../../hooks/useProductVariants';
 import type { Product } from '../../features/products/product.types';
+import { compareSizes } from '../../utils/sizes';
 import { Price } from './Price';
 
 interface QuickAddModalProps {
@@ -86,7 +87,7 @@ export function QuickAddModal({ product, isOpen, onClose }: QuickAddModalProps) 
         fetchVariants(product.id);
     }, [isOpen, product.id, fetchVariants]);
 
-    const sizes = useMemo(() => Array.from(new Set(variants.map((v) => v.size))), [variants]);
+    const sizes = useMemo(() => Array.from(new Set(variants.map((v) => v.size))).sort(compareSizes), [variants]);
     const colors = useMemo(() => Array.from(new Set(variants.map((v) => v.color))), [variants]);
 
     const selectedVariant = useMemo(() => {
