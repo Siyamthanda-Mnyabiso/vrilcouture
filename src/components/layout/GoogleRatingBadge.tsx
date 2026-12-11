@@ -1,8 +1,8 @@
 // src/components/layout/GoogleRatingBadge.tsx
 //
 // Floating card showing the shop's live Google rating. It shows nothing at all
-// if the rating cannot be fetched. Google requires the words "Google Maps"
-// wherever its data is shown without a map, so keep that line.
+// if the rating cannot be fetched. Only the Google "G" is shown, at the shop's
+// request. Google's policies ask for "Google Maps" text or logo next to its data.
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
@@ -95,9 +95,6 @@ export const GoogleRatingBadge = () => {
                         </span>
                     </span>
                     <span className="text-sm font-semibold leading-none">{rating}</span>
-                </span>
-                <span className="text-xs text-[#5E5E5E] whitespace-nowrap" translate="no">
-                    Google Maps
                 </span>
             </span>
             <span className="self-stretch w-px bg-black/10" />
