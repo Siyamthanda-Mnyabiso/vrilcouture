@@ -194,8 +194,12 @@ export function MobilePlayerBar() {
     useEffect(() => {
         if (isDesktop) return;
         const previous = document.body.style.paddingBottom;
-        document.body.style.paddingBottom = open ? `${PLAYER_HEIGHT + 56}px` : '40px';
+        const height = open ? `${PLAYER_HEIGHT + 56}px` : '40px';
+        document.body.style.paddingBottom = height;
+        // Lets other floating elements sit above the bar.
+        document.documentElement.style.setProperty('--player-bar-height', height);
         return () => {
+            document.documentElement.style.removeProperty('--player-bar-height');
             document.body.style.paddingBottom = previous;
         };
     }, [isDesktop, open]);
