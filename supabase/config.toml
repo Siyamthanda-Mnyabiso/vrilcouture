@@ -402,6 +402,10 @@ verify_jwt = false
 [functions.contact-form]
 verify_jwt = false
 
+# google-rating feeds the rating badge shown to visitors who are not signed in.
+[functions.google-rating]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327
