@@ -7,7 +7,7 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
-const DAILY_LIMIT = 30;
+const DAILY_LIMIT = 100;
 
 const cors = {
     'Access-Control-Allow-Origin': 'https://www.vrilcouture.co.za',
