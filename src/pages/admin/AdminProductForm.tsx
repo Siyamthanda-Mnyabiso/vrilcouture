@@ -10,6 +10,7 @@ import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import type { ProductMedia } from '../../features/products/product.types';
 import { GENDERS, GENDER_LABELS, isGender, type Gender } from '../../utils/gender';
+import { compareSizes } from '../../utils/sizes';
 
 interface DraftVariant {
     size: string;
@@ -467,7 +468,7 @@ export const AdminProductForm = () => {
                     {variantRows.length > 0 && (
                         <div className="border rounded-md divide-y mb-3">
                             {isEditing
-                                ? variants.map((v) => (
+                                ? [...variants].sort((a, b) => compareSizes(a.size, b.size)).map((v) => (
                                     <div key={v.id} className="flex items-center gap-3 p-3">
                                         <span className="text-sm font-medium w-16">{v.size}</span>
                                         <span className="text-sm text-gray-600 flex-1">{v.color}</span>
@@ -490,7 +491,11 @@ export const AdminProductForm = () => {
                                         </button>
                                     </div>
                                 ))
-                                : draftVariants.map((v, i) => (
+                                : draftVariants
+                                    // Keep each row's original position, which Remove uses.
+                                    .map((v, i) => ({ v, i }))
+                                    .sort((a, b) => compareSizes(a.v.size, b.v.size))
+                                    .map(({ v, i }) => (
                                     <div key={`${v.size}-${v.color}-${i}`} className="flex items-center gap-3 p-3">
                                         <span className="text-sm font-medium w-16">{v.size}</span>
                                         <span className="text-sm text-gray-600 flex-1">{v.color}</span>

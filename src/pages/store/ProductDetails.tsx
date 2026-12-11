@@ -9,6 +9,7 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 import { productMeta } from '../../utils/seo';
 import { featureFlags } from '../../lib/featureFlags';
 import { Price } from '../../components/product/Price';
+import { compareSizes } from '../../utils/sizes';
 
 export const ProductDetails = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -62,7 +63,7 @@ export const ProductDetails = () => {
 
     const activeMedia = media[activeMediaIndex] ?? null;
 
-    const sizes = useMemo(() => Array.from(new Set(variants.map((v) => v.size))), [variants]);
+    const sizes = useMemo(() => Array.from(new Set(variants.map((v) => v.size))).sort(compareSizes), [variants]);
     const colors = useMemo(() => Array.from(new Set(variants.map((v) => v.color))), [variants]);
 
     const selectedVariant = useMemo(() => {
