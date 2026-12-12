@@ -221,7 +221,9 @@ serve(async (req) => {
           const emailItems = itemsData?.map(item => ({
             name: item.product_name,
             quantity: item.quantity,
-            price: item.price
+            price: item.price,
+            size: item.size,
+            color: item.color
           })) || []
 
           let customerName = 'Customer'

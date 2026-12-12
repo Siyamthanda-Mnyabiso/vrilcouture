@@ -5,6 +5,8 @@ export interface OrderItem {
     product_name: string;
     quantity: number;
     price: number;
+    size: string | null;
+    color: string | null;
 }
 
 export interface DeliveryAddress {
@@ -27,4 +29,6 @@ export interface Order {
     created_at: string;
     updated_at: string;
     items?: OrderItem[];
+    // Only on the admin orders list, which loads each order's items with it.
+    order_items?: OrderItem[];
 }

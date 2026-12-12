@@ -20,6 +20,8 @@ interface EmailRequest {
     name: string
     quantity: number
     price: number
+    size?: string | null
+    color?: string | null
   }>
   transactionId?: string
   shippingAddress?: {
@@ -144,7 +146,9 @@ serve(async (req) => {
     const formattedItems = (body.items || []).map(item => ({
       name: String(item.name || 'Item'),
       quantity: Number(item.quantity) || 1,
-      price: Number(item.price).toFixed(2)
+      price: Number(item.price).toFixed(2),
+      size: item.size ? String(item.size) : undefined,
+      color: item.color ? String(item.color) : undefined
     }))
 
     const templateData = {

@@ -7,6 +7,7 @@
 // copy is new. Review/adjust the wording as needed.
 
 import type { OrderEmailData, RenderedEmail } from './types.ts';
+import { renderItemName } from './itemName.ts';
 
 export function renderCustomerOrderConfirmationEmail(data: OrderEmailData): RenderedEmail {
     const subject = `Order Confirmed — Vril Couture #${data.order_id}`;
@@ -15,7 +16,7 @@ export function renderCustomerOrderConfirmationEmail(data: OrderEmailData): Rend
         .map(
             (item) => `
                 <tr>
-                  <td style="padding:10px 0; font-size:14px; color:#333333; border-bottom:1px solid #f0f0f0;">${item.name}</td>
+                  <td style="padding:10px 0; font-size:14px; color:#333333; border-bottom:1px solid #f0f0f0;">${renderItemName(item)}</td>
                   <td style="padding:10px 0; font-size:14px; color:#333333; border-bottom:1px solid #f0f0f0; text-align:center;">${item.quantity}</td>
                   <td style="padding:10px 0; font-size:14px; color:#333333; border-bottom:1px solid #f0f0f0; text-align:right;">R${item.price}</td>
                 </tr>`
