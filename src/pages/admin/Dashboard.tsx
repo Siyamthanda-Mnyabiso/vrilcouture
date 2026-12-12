@@ -7,6 +7,7 @@ import { Loader } from '../../components/ui/Loader';
 import { Badge } from '../../components/ui/Badge';
 import { formatCurrency } from '../../utils/currency';
 import { formatDateTime } from '../../utils/dates';
+import { OrderItemsList } from '../../features/orders/OrderItemsList';
 
 // A 'pending' order that never got a webhook confirmation is, from the
 // customer's perspective, indistinguishable from one that failed — no money
@@ -100,12 +101,13 @@ export const Dashboard = () => {
                         <th className="p-3 text-gray-500 font-medium">Order ID</th>
                         <th className="p-3 text-gray-500 font-medium">Date</th>
                         <th className="p-3 text-gray-500 font-medium">Status</th>
+                        <th className="p-3 text-gray-500 font-medium">Items</th>
                         <th className="p-3 text-gray-500 font-medium">Total</th>
                     </tr>
                     </thead>
                     <tbody>
                     {stats.recentOrders.map((order) => (
-                        <tr key={order.id} className="border-t border-gray-200">
+                        <tr key={order.id} className="border-t border-gray-200 align-top">
                             <td className="p-3 font-mono text-xs text-gray-500">
                                 {order.id.slice(0, 8)}
                             </td>
@@ -115,12 +117,15 @@ export const Dashboard = () => {
                                     {statusLabels[order.status]}
                                 </Badge>
                             </td>
+                            <td className="p-3 text-black">
+                                <OrderItemsList items={order.order_items} />
+                            </td>
                             <td className="p-3 text-black">{formatCurrency(order.total)}</td>
                         </tr>
                     ))}
                     {stats.recentOrders.length === 0 && (
                         <tr>
-                            <td colSpan={4} className="p-6 text-center text-gray-400">
+                            <td colSpan={5} className="p-6 text-center text-gray-400">
                                 No orders yet.
                             </td>
                         </tr>

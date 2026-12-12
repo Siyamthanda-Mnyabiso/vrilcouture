@@ -4,6 +4,7 @@
 // stitch-webhook/index.ts) via Resend whenever an order is confirmed paid.
 
 import type { OrderEmailData, RenderedEmail } from './types.ts';
+import { renderItemName } from './itemName.ts';
 
 export function renderAdminOrderAlertEmail(data: OrderEmailData): RenderedEmail {
     const subject = `🛍️ New order #${data.order_id} — R${data.order_total}`;
@@ -12,7 +13,7 @@ export function renderAdminOrderAlertEmail(data: OrderEmailData): RenderedEmail 
         .map(
             (item) => `
                 <tr>
-                  <td style="padding:10px 0; font-size:14px; color:#333333; border-bottom:1px solid #f0f0f0;">${item.name}</td>
+                  <td style="padding:10px 0; font-size:14px; color:#333333; border-bottom:1px solid #f0f0f0;">${renderItemName(item)}</td>
                   <td style="padding:10px 0; font-size:14px; color:#333333; border-bottom:1px solid #f0f0f0; text-align:center;">${item.quantity}</td>
                   <td style="padding:10px 0; font-size:14px; color:#333333; border-bottom:1px solid #f0f0f0; text-align:right;">R${item.price}</td>
                 </tr>`

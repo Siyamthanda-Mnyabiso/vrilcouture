@@ -5,6 +5,7 @@ import { Loader } from '../../components/ui/Loader';
 import { Badge } from '../../components/ui/Badge';
 import { formatCurrency } from '../../utils/currency';
 import { formatDateTime } from '../../utils/dates';
+import { OrderItemsList } from '../../features/orders/OrderItemsList';
 
 // A 'pending' order that never got a webhook confirmation is, from the
 // customer's perspective, indistinguishable from one that failed — no money
@@ -47,6 +48,7 @@ export const AdminOrders = () => {
                         <th className="p-3 text-gray-500 font-medium">Order ID</th>
                         <th className="p-3 text-gray-500 font-medium">Date</th>
                         <th className="p-3 text-gray-500 font-medium">Status</th>
+                        <th className="p-3 text-gray-500 font-medium">Items</th>
                         <th className="p-3 text-gray-500 font-medium">Total</th>
                         <th className="p-3 text-gray-500 font-medium">Deliver to</th>
                     </tr>
@@ -62,6 +64,9 @@ export const AdminOrders = () => {
                                 <Badge variant={statusVariant[order.status]} size="sm">
                                     {statusLabels[order.status]}
                                 </Badge>
+                            </td>
+                            <td className="p-3 text-black">
+                                <OrderItemsList items={order.order_items} />
                             </td>
                             <td className="p-3 text-black">{formatCurrency(order.total)}</td>
                             <td className="p-3 text-black">
@@ -85,7 +90,7 @@ export const AdminOrders = () => {
                     ))}
                     {orders.length === 0 && (
                         <tr>
-                            <td colSpan={5} className="p-6 text-center text-gray-400">
+                            <td colSpan={6} className="p-6 text-center text-gray-400">
                                 No orders yet.
                             </td>
                         </tr>

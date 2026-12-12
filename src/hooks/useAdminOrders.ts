@@ -16,7 +16,7 @@ export function useAdminOrders() {
         try {
             const { data, error: fetchError } = await supabase
                 .from('orders')
-                .select('*')
+                .select('*, order_items(*)')
                 .order('created_at', { ascending: false });
             if (fetchError) throw fetchError;
             setOrders((data ?? []) as Order[]);

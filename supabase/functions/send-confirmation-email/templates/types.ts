@@ -4,6 +4,8 @@ export interface EmailItem {
     name: string;
     quantity: number;
     price: string;
+    size?: string;
+    color?: string;
 }
 
 export interface DeliveryAddress {
