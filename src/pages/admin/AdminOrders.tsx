@@ -5,6 +5,7 @@ import { Loader } from '../../components/ui/Loader';
 import { Badge } from '../../components/ui/Badge';
 import { formatCurrency } from '../../utils/currency';
 import { formatDateTime } from '../../utils/dates';
+import { OrderItemsList } from '../../features/orders/OrderItemsList';
 
 // A 'pending' order that never got a webhook confirmation is, from the
 // customer's perspective, indistinguishable from one that failed — no money
@@ -65,22 +66,7 @@ export const AdminOrders = () => {
                                 </Badge>
                             </td>
                             <td className="p-3 text-black">
-                                {order.order_items && order.order_items.length > 0 ? (
-                                    <ul className="space-y-1.5">
-                                        {order.order_items.map((item) => (
-                                            <li key={item.id} className="leading-snug">
-                                                {item.quantity} × {item.product_name}
-                                                <span className="block text-xs text-gray-500">
-                                                    {[item.size && `Size ${item.size}`, item.color && `Colour ${item.color}`]
-                                                        .filter(Boolean)
-                                                        .join(' · ')}
-                                                </span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                ) : (
-                                    <span className="text-gray-400">No items</span>
-                                )}
+                                <OrderItemsList items={order.order_items} />
                             </td>
                             <td className="p-3 text-black">{formatCurrency(order.total)}</td>
                             <td className="p-3 text-black">

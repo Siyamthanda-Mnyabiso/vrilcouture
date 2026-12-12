@@ -9,6 +9,8 @@ interface OrderItem {
     product_name: string;
     quantity: number;
     price: number;
+    size?: string | null;
+    color?: string | null;
 }
 
 interface Order {
@@ -106,7 +108,16 @@ export default function AccountOrders() {
                                 <ul className="text-sm space-y-1 mb-3">
                                     {order.items.map((item) => (
                                         <li key={item.id} className="flex justify-between">
-                                            <span>{item.product_name} × {item.quantity}</span>
+                                            <span>
+                                                {item.product_name} × {item.quantity}
+                                                {(item.size || item.color) && (
+                                                    <span className="block text-xs text-gray-500">
+                                                        {[item.size && `Size ${item.size}`, item.color && `Colour ${item.color}`]
+                                                            .filter(Boolean)
+                                                            .join(' · ')}
+                                                    </span>
+                                                )}
+                                            </span>
                                             <span>R{(item.price || 0).toFixed(2)}</span>
                                         </li>
                                     ))}
