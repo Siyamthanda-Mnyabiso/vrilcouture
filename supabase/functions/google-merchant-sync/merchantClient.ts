@@ -18,6 +18,8 @@ export interface ProductRow {
     name: string;
     description: string | null;
     price: number;
+    // The struck-through price in the shop. When it is higher than price, the product is on sale.
+    original_price: number | null;
     image_url: string | null;
     brand: string | null;
     sku: string | null;
@@ -188,11 +190,21 @@ export function toProductInput(
         availability: stock > 0 ? 'IN_STOCK' : 'OUT_OF_STOCK',
         condition: 'NEW',
         brand: product.brand || config.defaultBrand,
-        price: {
-            amountMicros: String(Math.round(product.price * 1_000_000)),
-            currencyCode: 'ZAR',
-        },
     };
+
+    // Merchant Center wants the full price as "price" and the discounted one as
+    // "salePrice". The shop's price is what customers pay, so it is the sale
+    // price whenever an original price above it is set.
+    const money = (amount: number) => ({
+        amountMicros: String(Math.round(amount * 1_000_000)),
+        currencyCode: 'ZAR',
+    });
+    if (product.original_price && product.original_price > product.price) {
+        productAttributes.price = money(product.original_price);
+        productAttributes.salePrice = money(product.price);
+    } else {
+        productAttributes.price = money(product.price);
+    }
 
     if (category) productAttributes.productTypes = [category.name];
     if (product.sku) productAttributes.mpn = product.sku;

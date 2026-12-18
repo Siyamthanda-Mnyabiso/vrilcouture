@@ -61,7 +61,7 @@ async function syncProduct(
 ): Promise<SyncResult[]> {
     const { data: product, error: productError } = await supabase
         .from('products')
-        .select('id, name, description, price, image_url, brand, sku, stock, category_id')
+        .select('id, name, description, price, original_price, image_url, brand, sku, stock, category_id')
         .eq('id', productId)
         .single();
 
@@ -116,7 +116,7 @@ function deleteListings(offerIds: string[]): Promise<SyncResult[]> {
 /** Full catalog resync — bulk-loads everything up front to avoid N+1 queries, then dispatches with bounded concurrency. */
 async function fullResync(supabase: SupabaseClient): Promise<SyncResult[]> {
     const [{ data: products }, { data: variants }, { data: media }, { data: categories }] = await Promise.all([
-        supabase.from('products').select('id, name, description, price, image_url, brand, sku, stock, category_id'),
+        supabase.from('products').select('id, name, description, price, original_price, image_url, brand, sku, stock, category_id'),
         supabase.from('product_variants').select('id, product_id, size, color, stock, sku'),
         supabase
             .from('product_media')
