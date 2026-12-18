@@ -39,19 +39,18 @@ function json(body: unknown, status = 200) {
     });
 }
 
-async function fetchPrimaryImage(
+/** Every image of a product, first photo first. */
+async function fetchImages(
     supabase: SupabaseClient,
     productId: string
-): Promise<string | null> {
+): Promise<string[]> {
     const { data } = await supabase
         .from('product_media')
         .select('url')
         .eq('product_id', productId)
         .eq('media_type', 'image')
-        .order('sort_order', { ascending: true })
-        .limit(1)
-        .maybeSingle();
-    return data?.url ?? null;
+        .order('sort_order', { ascending: true });
+    return (data ?? []).map((m: { url: string }) => m.url);
 }
 
 /** Syncs every listing (one per variant, or one for the bare product) derived from a single product row. */
@@ -69,12 +68,12 @@ async function syncProduct(
         return [{ offerId: productId, ok: false, error: `product not found: ${productError?.message}` }];
     }
 
-    const [{ data: variants }, primaryImage, categoryResult] = await Promise.all([
+    const [{ data: variants }, images, categoryResult] = await Promise.all([
         supabase
             .from('product_variants')
             .select('id, product_id, size, color, stock, sku')
             .eq('product_id', productId),
-        fetchPrimaryImage(supabase, productId),
+        fetchImages(supabase, productId),
         product.category_id
             ? supabase.from('categories').select('id, name, slug').eq('id', product.category_id).single()
             : Promise.resolve({ data: null }),
@@ -85,8 +84,8 @@ async function syncProduct(
     const productRow = product as ProductRow;
 
     const inputs = variantRows.length > 0
-        ? variantRows.map((v) => toProductInput(productRow, v, primaryImage, category))
-        : [toProductInput(productRow, null, primaryImage, category)];
+        ? variantRows.map((v) => toProductInput(productRow, v, images, category))
+        : [toProductInput(productRow, null, images, category)];
 
     return runWithConcurrency(inputs, async (input) => {
         try {
@@ -133,19 +132,22 @@ async function fullResync(supabase: SupabaseClient): Promise<SyncResult[]> {
         list.push(v);
         variantsByProduct.set(v.product_id, list);
     }
-    const primaryImageByProduct = new Map<string, string>();
+    // The media query is ordered by sort_order, so each list is first photo first.
+    const imagesByProduct = new Map<string, string[]>();
     for (const m of (media ?? []) as { product_id: string; url: string }[]) {
-        if (!primaryImageByProduct.has(m.product_id)) primaryImageByProduct.set(m.product_id, m.url);
+        const list = imagesByProduct.get(m.product_id) ?? [];
+        list.push(m.url);
+        imagesByProduct.set(m.product_id, list);
     }
 
     const inputs = ((products ?? []) as ProductRow[]).flatMap((product) => {
         const productVariants = variantsByProduct.get(product.id) ?? [];
-        const image = primaryImageByProduct.get(product.id) ?? null;
+        const images = imagesByProduct.get(product.id) ?? [];
         const category = product.category_id ? categoryById.get(product.category_id) ?? null : null;
 
         return productVariants.length > 0
-            ? productVariants.map((v) => toProductInput(product, v, image, category))
-            : [toProductInput(product, null, image, category)];
+            ? productVariants.map((v) => toProductInput(product, v, images, category))
+            : [toProductInput(product, null, images, category)];
     });
 
     return runWithConcurrency(inputs, async (input) => {

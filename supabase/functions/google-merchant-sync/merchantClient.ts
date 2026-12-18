@@ -175,7 +175,7 @@ export interface ProductInputResource {
 export function toProductInput(
     product: ProductRow,
     variant: VariantRow | null,
-    primaryImageUrl: string | null,
+    imageUrls: string[],
     category: CategoryRow | null
 ): ProductInputResource {
     const config = loadConfig();
@@ -186,7 +186,7 @@ export function toProductInput(
         title: product.name,
         description: product.description || product.name,
         link: `${config.siteUrl}/product/${product.id}`,
-        imageLink: primaryImageUrl || product.image_url || undefined,
+        imageLink: imageUrls[0] || product.image_url || undefined,
         availability: stock > 0 ? 'IN_STOCK' : 'OUT_OF_STOCK',
         condition: 'NEW',
         brand: product.brand || config.defaultBrand,
@@ -205,6 +205,10 @@ export function toProductInput(
     } else {
         productAttributes.price = money(product.price);
     }
+
+    // Google accepts up to 10 additional images.
+    const extraImages = [...new Set(imageUrls.slice(1))].filter((url) => url !== imageUrls[0]).slice(0, 10);
+    if (extraImages.length > 0) productAttributes.additionalImageLinks = extraImages;
 
     if (category) productAttributes.productTypes = [category.name];
     if (product.sku) productAttributes.mpn = product.sku;
